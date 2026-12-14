@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08bca9">
-<title>School Attendance — Prototype</title>
+<title>Absensi Sekolah</title>
 <meta name="description" content="Prototype antarmuka sistem manajemen absensi sekolah.">
 <style>
 :root{--teal:#08bca9;--teal-dark:#079b8d;--ink:#172b35;--muted:#71818a;--line:#e8eef0;--bg:#f5f8f9;--white:#fff;--green:#159b69;--amber:#d58b20;--red:#d65353;--shadow:0 12px 32px rgba(24,52,61,.07)}
@@ -16,9 +16,9 @@
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="brand-mark"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5.5 12 2l8 3.5v6.2c0 5-3.4 8.2-8 10.3-4.6-2.1-8-5.3-8-10.3z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span></div><div><strong>School Attendance</strong><small>Attendance Management</small></div></div>
+  <div class="brand"><div class="brand-mark"><span class="ico"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg></span></div><div><strong>Absensi Sekolah</strong><small>Sistem Kehadiran Siswa</small></div></div>
   <div><div class="nav-label">MENU UTAMA</div><nav class="nav" aria-label="Navigasi aplikasi">
-    <button class="active" data-page="dashboard"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span>Dashboard</button>
+    <button class="active" data-page="dashboard"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span>Dasbor</button>
     <button data-page="attendance"><span class="ico"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/><path d="M8 12h8m-4-4v8"/></svg></span>Data Absensi</button>
     <button data-page="students"><span class="ico"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Data Siswa</button>
     <button data-page="guardians"><span class="ico"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M19 8v6m-3-3h6"/></svg></span>Wali Murid</button>
@@ -30,16 +30,16 @@
     <button data-page="device"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span>Perangkat Mesin</button>
     <button data-page="settings"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.6-1.4-2.4 1.4-1.1a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1 0 2z"/></svg></span>Pengaturan</button>
   </nav></div>
-  <div class="side-bottom"><div class="server-card"><div class="server-head"><span class="dot" style="background:#d58b20;box-shadow:0 0 0 4px #d58b201c"></span>Mode prototype</div><p>Data contoh · Belum terhubung ke server<br>Mesin dan notifikasi belum aktif</p></div></div>
+  <div class="side-bottom"><div class="server-card"><div class="server-head"><span class="dot" style="background:#d58b20;box-shadow:0 0 0 4px #d58b201c"></span>Mode contoh</div><p>Data contoh · Belum terhubung ke server<br>Mesin dan notifikasi belum aktif</p></div></div>
 </aside>
 <main class="main">
 <header class="topbar">
-  <div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menuToggle" aria-label="Buka menu"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span></button><div class="crumb">School Attendance <b id="crumb">/ Dashboard</b></div></div>
-  <div class="top-actions"><button class="icon-btn" title="Notifikasi" onclick="showToast('Belum ada notifikasi sistem baru')"><span class="ico"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 13h4"/></svg></span></button><div class="userbox"><div class="avatar">OP</div><div class="user-meta"><strong>Operator Sekolah</strong><small>Administrator</small></div></div></div>
+  <div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menuToggle" aria-label="Buka menu"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span></button><div class="crumb">Absensi Sekolah <b id="crumb">/ Dasbor</b></div></div>
+  <div class="top-actions"><button class="icon-btn" title="Notifikasi" onclick="showToast('Belum ada notifikasi sistem baru')"><span class="ico"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 13h4"/></svg></span></button><div class="userbox"><div class="avatar">OP</div><div class="user-meta"><strong>Operator Sekolah</strong><small>Admin Sekolah</small></div></div></div>
 </header>
 <div class="content">
 <section class="page active" id="page-dashboard" aria-label="Dashboard">
-  <div class="page-head"><div><div class="eyebrow">Ringkasan hari ini</div><h1>Selamat pagi, Operator! 👋</h1><p>Pantau aktivitas kehadiran siswa dalam satu tampilan.</p></div><button class="btn btn-primary" onclick="showToast('Data contoh diperbarui')"><span class="ico"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg></span>Refresh data</button></div>
+  <div class="page-head"><div><div class="eyebrow">Ringkasan hari ini</div><h1>Selamat pagi, Operator! 👋</h1><p>Pantau aktivitas kehadiran siswa dalam satu tampilan.</p></div><button class="btn btn-primary" onclick="showToast('Data contoh diperbarui')"><span class="ico"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg></span>Perbarui data</button></div>
   <div class="stats">
     <div class="stat"><div class="stat-top"><span class="stat-label">Total siswa</span><span class="stat-icon" style="background:#e9f8f5;color:#079b8d"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.8"/></svg></span></div><div class="stat-value">384</div><div class="stat-foot">Terdaftar di sekolah</div></div>
     <div class="stat"><div class="stat-top"><span class="stat-label">Hadir hari ini</span><span class="stat-icon" style="background:#eaf8f0;color:#159b69"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span></div><div class="stat-value">356</div><div class="stat-foot"><em>92,7%</em> dari total siswa</div></div>
@@ -135,7 +135,7 @@
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const labels={dashboard:'Dashboard',attendance:'Data Absensi',students:'Data Siswa',guardians:'Wali Murid',notifications:'Notifikasi',reports:'Laporan',device:'Perangkat Mesin',settings:'Pengaturan',parent:'Aplikasi Orang Tua'};
+const labels={dashboard:'Dasbor',attendance:'Data Absensi',students:'Data Siswa',guardians:'Wali Murid',notifications:'Notifikasi',reports:'Laporan',device:'Perangkat Mesin',settings:'Pengaturan',parent:'Aplikasi Orang Tua'};
 function navigate(page){
   const target=document.getElementById('page-'+page);
   if(!target){showToast('Halaman tidak ditemukan');return;}
