@@ -1,0 +1,11 @@
+{
+  "name": "Absensi Sekolah",
+  "short_name": "Absensi Sekolah",
+  "description": "Aplikasi absensi sekolah",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f8f9",
+  "theme_color": "#08bca9",
+  "icons": [{ "src": "./icon-sekolah.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
